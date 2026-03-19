@@ -1,0 +1,175 @@
+:root {
+  font-family: "Manrope", sans-serif;
+  color: #162217;
+  background: #f2efe7;
+  --bg: #f2efe7;
+  --paper: rgba(255, 255, 255, 0.72);
+  --line: rgba(22, 34, 23, 0.1);
+  --text: #162217;
+  --muted: #526154;
+  --accent: #166534;
+  --accent-soft: #dcfce7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(22, 101, 52, 0.16), transparent 28%),
+    linear-gradient(180deg, #f6f3ea, #ece7dc);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.client-shell {
+  min-height: 100vh;
+}
+
+.site-header {
+  padding: 24px 28px;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.page-stack {
+  display: grid;
+  gap: 28px;
+  padding: 0 28px 40px;
+}
+
+.client-hero,
+.product-card,
+.notice,
+.detail-layout {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--paper);
+  backdrop-filter: blur(14px);
+}
+
+.client-hero,
+.notice {
+  padding: 28px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  overflow: hidden;
+}
+
+.product-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.product-copy {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.product-copy h3,
+.client-hero h1,
+.detail-copy h1 {
+  margin: 0;
+}
+
+.product-copy p,
+.client-hero p {
+  margin: 0;
+}
+
+.product-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) 1fr;
+  gap: 24px;
+  padding: 22px;
+}
+
+.detail-layout img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.detail-copy {
+  display: grid;
+  gap: 16px;
+}
+
+.detail-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+@media (max-width: 860px) {
+  .page-stack {
+    padding: 0 16px 24px;
+  }
+
+  .site-header {
+    padding: 18px 16px;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-layout img {
+    height: 280px;
+  }
+}

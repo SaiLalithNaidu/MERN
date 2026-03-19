@@ -3,6 +3,10 @@ var GoogleStrategy = require("passport-google-oauth2").Strategy;
 const passport = require("passport");
 const User = require("../models/users");
 
+const googleCallbackURL =
+  process.env.GOOGLE_CALLBACK_URL ||
+  "http://localhost:5000/api/auth/google/callback";
+
 console.log(
   "🔑 Google Client ID:",
   process.env.GOOGLE_CLIENT_ID ? "✓ Loaded" : "❌ Missing",
@@ -23,11 +27,11 @@ console.log(
  */
 passport.use(
   new GoogleStrategy(
-    {
-      clientID: process.env.GOOGLE_CLIENT_ID,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      callbackURL: "http://localhost:5000/api/auth/google/callback",
-    },
+      {
+        clientID: process.env.GOOGLE_CLIENT_ID,
+        clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+        callbackURL: googleCallbackURL,
+      },
     /**
      * VERIFY CALLBACK - Called when user authorizes Google login
      *

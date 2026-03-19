@@ -4,6 +4,10 @@ const passport = require("passport");
 const authMiddleware = require("../middleware/auth");
 const jwt = require("jsonwebtoken");
 
+const googleCallbackURL =
+  process.env.GOOGLE_CALLBACK_URL ||
+  "http://localhost:5000/api/auth/google/callback";
+
 /**
  * ============================================
  * ROUTE 1: GET /api/auth/debug - DEBUG ENDPOINT
@@ -20,7 +24,7 @@ router.get("/debug", (req, res) => {
     googleClientSecret: process.env.GOOGLE_CLIENT_SECRET
       ? "✓ Loaded"
       : "❌ Missing",
-    callbackURL: "http://localhost:5000/api/auth/google/callback",
+    callbackURL: googleCallbackURL,
     credentials: {
       id: process.env.GOOGLE_CLIENT_ID || "NOT SET",
       secret: process.env.GOOGLE_CLIENT_SECRET ? "***HIDDEN***" : "NOT SET",
@@ -72,7 +76,9 @@ router.get(
   "/google/callback",
   passport.authenticate("google", {
     session: false, // Don't use sessions, use JWT instead
-    failureRedirect: "http://localhost:5000/api/auth/failure",
+    failureRedirect:
+      process.env.GOOGLE_FAILURE_REDIRECT ||
+      "http://localhost:5000/api/auth/failure",
   }),
   (req, res) => {
     console.log("✅ User authenticated:", req.user?.email);
