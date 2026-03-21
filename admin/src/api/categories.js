@@ -37,3 +37,20 @@ export async function deleteCategory(identifier) {
 
   return response.json();
 }
+
+export async function getUsers(token) {
+  const response = await fetch(`${API_BASE_URL}/api/user/list`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    credentials: "include",
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to load users");
+  }
+
+  return data;
+}

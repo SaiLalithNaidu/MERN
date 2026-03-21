@@ -52,12 +52,6 @@ function CategoriesPage() {
 
   return (
     <section className="stack-lg">
-      <div className="hero compact">
-        <p className="eyebrow">Categories</p>
-        <h2>Create and review category records</h2>
-        <p>Connected to the backend category API.</p>
-      </div>
-
       {statusMessage ? <div className="notice">{statusMessage}</div> : null}
 
       <div className="grid-two">

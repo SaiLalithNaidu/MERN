@@ -2,7 +2,6 @@ const jwt = require("jsonwebtoken");
 
 const authMiddleware = (req, res, next) => {
   const authheader = req.headers.authorization;
-  console.log(authheader);
 
   if (!authheader || !authheader.startsWith("Bearer ")) {
     return res.status(401).json({ message: "Authorization token required" });
@@ -10,7 +9,7 @@ const authMiddleware = (req, res, next) => {
 
   try {
     const token = authheader.split(" ")[1];
-    const decodedUser = jwt.verify(token, process.env.JWT_KEY);
+    const decodedUser = jwt.verify(token, process.env.ACCESS_TOKEN);
     req.user = decodedUser;
     next();
   } catch (error) {
